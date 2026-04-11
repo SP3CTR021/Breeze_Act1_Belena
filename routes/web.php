@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoomController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,18 +20,17 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::view('/rooms', 'rooms.index')->name('rooms.index');
+    Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
 
-    Route::view('/bookings', 'bookings.index')->name('bookings.index');
-    Route::view('/bookings/create', 'bookings.create')->name('bookings.create');
+    Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+    Route::patch('/bookings/{id}/approve', [BookingController::class, 'approve'])->name('bookings.approve');
+    Route::delete('/bookings/{id}', [BookingController::class, 'destroy'])->name('bookings.destroy');
 
-    Route::post('/bookings', function () {
-        return redirect()->route('bookings.index')->with('success', 'Booking created successfully!');
-    })->name('bookings.store');
+    Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
 
-    Route::view('/customers', 'customers.index')->name('customers.index');
-
-    Route::view('/payments', 'payments.index')->name('payments.index');
+    Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
 });
 
 require __DIR__.'/auth.php';

@@ -7,14 +7,12 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-
             <div class="flex items-center justify-between mb-6">
                 <h3 class="text-lg font-semibold text-gray-700"> Room Listings</h3>
                 <a href="{{ route('dashboard') }}">
                     <x-secondary-button>← Back to Dashboard</x-secondary-button>
                 </a>
             </div>
-
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
                     <table class="min-w-full divide-y divide-gray-200">
@@ -30,62 +28,37 @@
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
+                            @forelse($rooms as $room)
                             <tr>
-                                <td class="px-6 py-4 text-sm text-gray-700">101</td>
-                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">Ocean Suite</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Suite</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2 Adults</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">₱4,500</td>
+                                <td class="px-6 py-4 text-sm text-gray-700">{{ $room->id }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">{{ $room->name }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $room->type }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $room->capacity }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">₱{{ number_format($room->price_per_night, 2) }}</td>
                                 <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Available</span>
+                                    @if($room->status === 'available')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Available</span>
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Occupied</span>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4">
-                                    <a href="{{ route('bookings.create') }}" class="text-blue-600 hover:underline text-sm">Book Now</a>
+                                    @if($room->status === 'available')
+                                        <a href="{{ route('bookings.create') }}" class="text-blue-600 hover:underline text-sm">Book Now</a>
+                                    @else
+                                        <span class="text-gray-400 text-sm">—</span>
+                                    @endif
                                 </td>
                             </tr>
+                            @empty
                             <tr>
-                                <td class="px-6 py-4 text-sm text-gray-700">102</td>
-                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">Garden Deluxe</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Deluxe</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2 Adults, 1 Child</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">₱3,200</td>
-                                <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Available</span>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <a href="{{ route('bookings.create') }}" class="text-blue-600 hover:underline text-sm">Book Now</a>
-                                </td>
+                                <td colspan="7" class="px-6 py-8 text-center text-gray-400">No rooms found.</td>
                             </tr>
-                            <tr>
-                                <td class="px-6 py-4 text-sm text-gray-700">103</td>
-                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">Standard Room A</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Standard</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">1 Adult</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">₱1,800</td>
-                                <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Occupied</span>
-                                </td>
-                                <td class="px-6 py-4 text-sm text-gray-400">—</td>
-                            </tr>
-                            <tr>
-                                <td class="px-6 py-4 text-sm text-gray-700">104</td>
-                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">Family Suite</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Suite</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2 Adults, 2 Children</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">₱6,000</td>
-                                <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Available</span>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <a href="{{ route('bookings.create') }}" class="text-blue-600 hover:underline text-sm">Book Now</a>
-                                </td>
-                            </tr>
+                            @endforelse
                         </tbody>
                     </table>
-
                 </div>
             </div>
-
         </div>
     </div>
 </x-app-layout>

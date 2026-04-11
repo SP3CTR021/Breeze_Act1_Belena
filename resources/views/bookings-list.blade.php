@@ -8,7 +8,7 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="flex items-center justify-between mb-6">
-                <h3 class="text-lg font-semibold text-gray-700"> All Bookings</h3>
+                <h3 class="text-lg font-semibold text-gray-700">📂 All Bookings</h3>
                 <div class="flex gap-3">
                     <a href="{{ route('bookings.create') }}">
                         <x-primary-button>+ New Booking</x-primary-button>
@@ -39,57 +39,52 @@
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
+                            @forelse($bookings as $booking)
                             <tr>
-                                <td class="px-6 py-4 text-sm text-gray-700 font-mono">#BK-001</td>
-                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">Juan Dela Cruz</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Room 101 – Ocean Suite</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2025-07-01</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2025-07-05</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2</td>
+                                <td class="px-6 py-4 text-sm text-gray-700 font-mono">#BK-{{ str_pad($booking->id, 3, '0', STR_PAD_LEFT) }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">{{ $booking->customer->name }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $booking->room->name }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $booking->check_in }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $booking->check_out }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $booking->num_guests }}</td>
                                 <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Confirmed</span>
+                                    @php
+                                        $colors = [
+                                            'confirmed' => 'bg-green-100 text-green-800',
+                                            'pending'   => 'bg-yellow-100 text-yellow-800',
+                                            'completed' => 'bg-gray-100 text-gray-600',
+                                            'cancelled' => 'bg-red-100 text-red-800',
+                                        ];
+                                    @endphp
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $colors[$booking->status] ?? 'bg-gray-100 text-gray-600' }}">
+                                        {{ ucfirst($booking->status) }}
+                                    </span>
                                 </td>
                                 <td class="px-6 py-4 text-sm space-x-2">
-                                    <a href="#" class="text-blue-600 hover:underline">View</a>
-                                    <a href="#" class="text-red-500 hover:underline">Cancel</a>
+                                    @if($booking->status === 'pending')
+                                        <form method="POST" action="{{ route('bookings.approve', $booking->id) }}" class="inline">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="text-green-600 hover:underline">Approve</button>
+                                        </form>
+                                    @endif
+                                    <form method="POST" action="{{ route('bookings.destroy', $booking->id) }}" class="inline"
+                                        onsubmit="return confirm('Are you sure you want to delete this booking?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-500 hover:underline">Delete</button>
+                                    </form>
                                 </td>
                             </tr>
+                            @empty
                             <tr>
-                                <td class="px-6 py-4 text-sm text-gray-700 font-mono">#BK-002</td>
-                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">Maria Santos</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Room 102 – Garden Deluxe</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2025-07-10</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2025-07-12</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">3</td>
-                                <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
-                                </td>
-                                <td class="px-6 py-4 text-sm space-x-2">
-                                    <a href="#" class="text-blue-600 hover:underline">View</a>
-                                    <a href="#" class="text-red-500 hover:underline">Cancel</a>
-                                </td>
+                                <td colspan="8" class="px-6 py-8 text-center text-gray-400">No bookings found.</td>
                             </tr>
-                            <tr>
-                                <td class="px-6 py-4 text-sm text-gray-700 font-mono">#BK-003</td>
-                                <td class="px-6 py-4 text-sm text-gray-800 font-medium">Pedro Reyes</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Room 104 – Family Suite</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2025-06-20</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2025-06-25</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">4</td>
-                                <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-600">Completed</span>
-                                </td>
-                                <td class="px-6 py-4 text-sm space-x-2">
-                                    <a href="#" class="text-blue-600 hover:underline">View</a>
-                                    <span class="text-gray-300">Cancel</span>
-                                </td>
-                            </tr>
-
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
-
         </div>
     </div>
 </x-app-layout>

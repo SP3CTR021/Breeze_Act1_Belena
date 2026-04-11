@@ -15,13 +15,9 @@
             </div>
             <div class="bg-white shadow-sm sm:rounded-lg mb-6 p-4">
                 <form method="GET" action="{{ route('customers.index') }}" class="flex gap-3 items-center">
-                    <input
-                        type="text"
-                        name="search"
-                        value="{{ request('search') }}"
+                    <input type="text" name="search" value="{{ request('search') }}"
                         placeholder="Search guest name or email..."
-                        class="flex-1 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm"
-                    />
+                        class="flex-1 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm" />
                     <x-primary-button type="submit">Search</x-primary-button>
                     @if(request('search'))
                         <a href="{{ route('customers.index') }}" class="text-sm text-gray-500 hover:underline">Clear</a>
@@ -43,60 +39,34 @@
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
+                            @forelse($customers as $i => $customer)
                             <tr>
-                                <td class="px-6 py-4 text-sm text-gray-600">1</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $i + 1 }}</td>
                                 <td class="px-6 py-4">
                                     <div class="flex items-center gap-3">
-                                        <div class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-sm">J</div>
-                                        <span class="text-sm font-medium text-gray-800">Juan Dela Cruz</span>
+                                        <div class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-sm">
+                                            {{ strtoupper(substr($customer->name, 0, 1)) }}
+                                        </div>
+                                        <span class="text-sm font-medium text-gray-800">{{ $customer->name }}</span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 text-sm text-gray-600">juan@example.com</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">+63 912 345 6789</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Davao City</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">3</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $customer->email }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $customer->phone }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $customer->address }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ $customer->bookings_count }}</td>
                                 <td class="px-6 py-4 text-sm">
                                     <a href="{{ route('bookings.index') }}" class="text-blue-600 hover:underline">View Bookings</a>
                                 </td>
                             </tr>
+                            @empty
                             <tr>
-                                <td class="px-6 py-4 text-sm text-gray-600">2</td>
-                                <td class="px-6 py-4">
-                                    <div class="flex items-center gap-3">
-                                        <div class="h-8 w-8 rounded-full bg-pink-100 flex items-center justify-center text-pink-700 font-bold text-sm">M</div>
-                                        <span class="text-sm font-medium text-gray-800">Maria Santos</span>
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 text-sm text-gray-600">maria@example.com</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">+63 917 654 3210</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Cebu City</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">1</td>
-                                <td class="px-6 py-4 text-sm">
-                                    <a href="{{ route('bookings.index') }}" class="text-blue-600 hover:underline">View Bookings</a>
-                                </td>
+                                <td colspan="7" class="px-6 py-8 text-center text-gray-400">No customers found.</td>
                             </tr>
-                            <tr>
-                                <td class="px-6 py-4 text-sm text-gray-600">3</td>
-                                <td class="px-6 py-4">
-                                    <div class="flex items-center gap-3">
-                                        <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-sm">P</div>
-                                        <span class="text-sm font-medium text-gray-800">Pedro Reyes</span>
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 text-sm text-gray-600">pedro@example.com</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">+63 920 111 2222</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">Manila</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">2</td>
-                                <td class="px-6 py-4 text-sm">
-                                    <a href="{{ route('bookings.index') }}" class="text-blue-600 hover:underline">View Bookings</a>
-                                </td>
-                            </tr>
-
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
-
         </div>
     </div>
 </x-app-layout>
